@@ -28,7 +28,10 @@
     if (cmd === 0x40 && info[data[0]]) return reply(0x40 + data[0], info[data[0]]);
     if (cmd === 0xdc && data[0] === 1) return reply(0xdd, [3, 1, 0, 100, 0, 100, 50, 50, 1, 3]);
     if (cmd === 0xdc && data[0] === 4) return reply(0xd9, [0x20, 0x41, 4, 0x4d, 0, 0, 1, 0, 0]);
-    if (cmd === 0xa3) return reply(0xb3, [0, ++state.polls > 3 ? 1 : 0, 50, 50]);
+    if (cmd === 0x01) state.total = data[0] * 256 + data[1], state.polls = 0;
+    if (cmd === 0x13) state.copies = data[4] * 256 + data[5];
+    if (cmd === 0x01 && state.failWith) return reply(0xdb, [state.failWith]);
+    if (cmd === 0xa3) return reply(0xb3, [0, Math.min(state.total, Math.floor(++state.polls / 2)), 50, 50]);
     if (cmd === 0x84) return setRows(data[0] * 256 + data[1], data[2], []);
     if (cmd === 0x85) return setRows(data[0] * 256 + data[1], data[5], data.slice(6));
     if (cmd === 0x83) {

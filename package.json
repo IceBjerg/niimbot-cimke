@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=safari15 --legal-comments=eof --outfile=docs/app.js",
+    "build": "node build.mjs",
     "serve": "python3 -m http.server 8123 --bind 127.0.0.1 --directory docs"
   },
   "dependencies": {
     "@mmote/niimbluelib": "0.50.1"
   },
   "devDependencies": {
+    "@fontsource-variable/gabarito": "5.3.1",
     "esbuild": "0.28.2"
   }
 }
