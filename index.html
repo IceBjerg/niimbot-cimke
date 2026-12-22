@@ -2,38 +2,15 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Címkenyomtató próba</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 480px; padding: 20px 16px 40px; font: 18px/1.45 -apple-system, system-ui, sans-serif; background: #f3f1ec; color: #22251f; }
-  h1 { font-size: 26px; margin: 0 0 12px; }
-  canvas { width: 100%; display: block; background: #fff; border-radius: 10px; border: 1px solid #cfcbc0; }
-  #status { margin: 16px 0; padding: 12px 14px; border-radius: 10px; background: #e5e1d6; }
-  #status.ok { background: #d5e8d2; }
-  #status.error { background: #f6d5cd; }
-  button { width: 100%; min-height: 56px; margin-bottom: 12px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; background: #235c43; color: #fff; }
-  button.plain { background: #fff; color: #235c43; border: 1px solid #235c43; }
-  button:disabled { opacity: .4; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #fff; padding: 12px; border-radius: 10px; }
-</style>
+<meta name="theme-color" content="#114a5e">
+<title>Címkenyomtató</title>
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6eccac6d13">
 </head>
 <body>
-<h1>Címkenyomtató próba</h1>
-<canvas id="preview" role="img" aria-label="A próbacímke előnézete"></canvas>
-<div id="status" role="status"></div>
-<button id="connect">Csatlakozás a nyomtatóhoz</button>
-<button id="printA">A próba nyomtatása</button>
-<button id="printB" class="plain">B próba nyomtatása</button>
-<details>
-  <summary>Ha valami nem működik</summary>
-  <p>Ha a listában nem látszik a nyomtató:</p>
-  <button id="connectAll" class="plain">Minden Bluetooth-eszköz mutatása</button>
-  <pre id="log"></pre>
-  <button id="copy" class="plain">Napló másolása</button>
-</details>
-<script src="app.js"></script>
+<main id="app"></main>
+<script src="app.js?v=6eccac6d13"></script>
 </body>
 </html>
